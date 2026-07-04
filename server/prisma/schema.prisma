@@ -1,0 +1,114 @@
+// Prisma schema for the clinic patient management system.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// A patient's permanent identity. The `id` (a random cuid) is the real
+// identity — never the name. CNIC and phone are unique so the same person
+// can't be registered twice, enforced by the DATABASE, not just the UI.
+model Patient {
+  id          String   @id @default(cuid())
+  fullName    String
+  // Required at the API/form level. Kept nullable in the DB so pre-existing
+  // rows (which had a date of birth, not an age) stay valid.
+  age         Int?
+  husbandName String? // optional
+  cnic        String?  @unique
+  // phone and address are required at the API/form level, but kept nullable in
+  // the DB to avoid a risky NOT NULL migration on any legacy rows.
+  phone       String?  @unique
+  address     String?
+  createdAt   DateTime @default(now())
+  visits      Visit[]
+
+  // Speeds up name searches (feature 4). Postgres can jump to matches
+  // instead of scanning every row.
+  @@index([fullName])
+}
+
+model Doctor {
+  id         Int          @id @default(autoincrement())
+  name       String
+  specialty  String?
+  active     Boolean      @default(true)
+  visits     Visit[]
+  dailyToken DailyToken[]
+}
+
+// One row per doctor per calendar day, holding that day's highest token
+// number so far. The composite primary key (doctorId + visitDate) guarantees
+// a single counter row per doctor per day. We store visitDate as a pure DATE
+// (no time) so "today" groups cleanly regardless of the clock time.
+model DailyToken {
+  doctorId  Int
+  visitDate DateTime @db.Date
+  lastToken Int      @default(0)
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+
+  @@id([doctorId, visitDate])
+}
+
+// A single patient visit to a doctor, carrying the issued token number.
+// The visit total is NOT stored here — it is always summed from billItems, so
+// there is no cached value to fall out of sync.
+model Visit {
+  id          Int        @id @default(autoincrement())
+  patientId   String
+  doctorId    Int
+  tokenNumber Int
+  visitDate   DateTime   @default(now()) // exact instant the visit was recorded
+  visitDay    DateTime   @db.Date // the CLINIC-local calendar day this token belongs to
+  status      String     @default("waiting") // waiting | in-progress | done
+  patient     Patient    @relation(fields: [patientId], references: [id])
+  doctor      Doctor     @relation(fields: [doctorId], references: [id])
+  billItems   BillItem[]
+
+  // Safety net: the database itself forbids two visits sharing the same token
+  // number for one doctor on one clinic-day. Even a future bug can't create a
+  // duplicate — Postgres would reject it.
+  @@unique([doctorId, visitDay, tokenNumber])
+  // Speeds up the "today's queue for a doctor" view (feature 6).
+  @@index([doctorId, visitDate])
+  // Speeds up queue + revenue queries, which filter by clinic-day.
+  @@index([visitDay])
+}
+
+// The fixed catalogue of billable service categories (Checkup, Ultrasound,
+// TVS, CTG, Other Charges). Storing the name once here — and referencing it by
+// id from BillItem — keeps the data normalized (no repeated category strings).
+model Service {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  active    Boolean    @default(true)
+  billItems BillItem[]
+}
+
+// One billed service on one visit, with its own amount. A visit can have many
+// of these (one per service received). Amount is Decimal — money is never
+// stored as a floating-point number.
+model BillItem {
+  id        Int     @id @default(autoincrement())
+  visitId   Int
+  serviceId Int
+  amount    Decimal @db.Decimal(10, 2)
+  visit     Visit   @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  @@index([visitId])
+  @@index([serviceId])
+}
+
+// Staff login accounts. Passwords are never stored in plain text — only a
+// bcrypt hash goes in passwordHash (built in Stage 3).
+model User {
+  id           Int    @id @default(autoincrement())
+  username     String @unique
+  passwordHash String
+  role         String @default("receptionist")
+}

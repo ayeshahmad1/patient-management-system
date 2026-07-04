@@ -1,0 +1,11 @@
+/* Minimal global styles. We'll add real app styling in later stages. */
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+}

@@ -1,0 +1,88 @@
+/* ===== On-screen appearance of the ticket ============================== */
+.ticket-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+/* The ticket itself, sized to a typical 80mm thermal receipt width. */
+.ticket {
+  width: 80mm;
+  max-width: 100%;
+  background: #fff;
+  color: #000;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: "Courier New", monospace;
+  text-align: center;
+}
+.ticket-clinic {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.ticket-divider {
+  border-top: 1px dashed #000;
+  margin: 8px 0;
+}
+.ticket-token-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+.ticket-token-number {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.ticket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin: 3px 0;
+  text-align: left;
+}
+.ticket-row span {
+  color: #333;
+}
+.ticket-footer {
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+.ticket-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== What happens when the browser prints ============================ */
+@media print {
+  /* Hide everything on the page... */
+  body * {
+    visibility: hidden;
+  }
+  /* ...then reveal only the ticket. */
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    margin: 4mm;
+  }
+}

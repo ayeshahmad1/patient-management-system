@@ -1,0 +1,726 @@
+/* ===== Shared app styling ================================================ */
+:root {
+  --brand: #0d6efd;
+  --brand-dark: #0b5ed7;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== Buttons =========================================================== */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  width: 100%;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+.btn-secondary {
+  background: #eef0f3;
+  color: var(--text);
+}
+.btn-secondary:hover {
+  background: #e2e5e9;
+}
+
+/* ===== Cards & generic layout =========================================== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+.centered-msg {
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+.page-title {
+  margin-top: 0;
+}
+
+/* ===== Form fields ====================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+.field > span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.field input,
+.field select,
+.field textarea {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--brand);
+  border-color: var(--brand);
+}
+.error-box {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+/* ===== Login ============================================================ */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+.login-title {
+  margin: 0 0 0.25rem;
+  text-align: center;
+}
+.login-subtitle {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== Navbar =========================================================== */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.navbar-user {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ===== Home choices ===================================================== */
+.home-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.choice-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.choice-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  border-color: var(--brand);
+}
+.choice-emoji {
+  font-size: 2.5rem;
+}
+.choice-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.choice-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== Forms ============================================================ */
+.form-card {
+  max-width: 640px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+.row-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.row-actions .btn {
+  width: auto;
+}
+
+/* ===== Patient card ===================================================== */
+.patient-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+}
+.patient-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.patient-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.patient-id {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.patient-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+.patient-fields dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.patient-fields dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.patient-card-foot {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+/* ===== Duplicate warning =============================================== */
+.duplicate-block {
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.duplicate-heading {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* ===== Search =========================================================== */
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.search-bar input {
+  flex: 1;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.search-bar input:focus {
+  outline: 2px solid var(--brand);
+  border-color: var(--brand);
+}
+.search-bar .btn {
+  width: auto;
+}
+.disambig-hint {
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.empty-state {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+/* Let a button size to its content instead of full width. */
+.btn.auto-w {
+  width: auto;
+}
+.btn.small {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* ===== Navbar links ===================================================== */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.navbar-links {
+  display: flex;
+  gap: 0.25rem;
+}
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.nav-link:hover {
+  background: #eef0f3;
+}
+.nav-link.active {
+  color: var(--brand);
+  background: var(--accent-bg, #e7f0ff);
+}
+
+/* ===== Doctor management =============================================== */
+.add-doctor {
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+}
+.doctor-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.doctor-table th,
+.doctor-table td {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.doctor-table th {
+  background: #f9fafb;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.doctor-table tr:last-child td {
+  border-bottom: none;
+}
+.doctor-table input {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 100%;
+}
+.row-inactive td {
+  color: var(--muted);
+  background: #fcfcfd;
+}
+.actions-col {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.badge-on {
+  background: #dcfce7;
+  color: #166534;
+}
+.badge-off {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* ===== Issue token ===================================================== */
+.section-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+.issue-panel {
+  margin-top: 1rem;
+  max-width: 640px;
+}
+
+/* ===== Billing: service selection ====================================== */
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.service-row-on {
+  border-color: var(--brand);
+  background: #f5f9ff;
+}
+.service-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.service-check input {
+  width: 18px;
+  height: 18px;
+}
+.service-amount {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.rs-prefix {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.service-amount input {
+  width: 120px;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: right;
+}
+.service-amount input:disabled {
+  background: #f3f4f6;
+}
+.bill-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--border);
+  font-size: 1.15rem;
+}
+.bill-total strong {
+  color: var(--brand);
+}
+
+/* ===== Ticket bill ===================================================== */
+.ticket-bill-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 2px;
+}
+.ticket-total-row {
+  font-size: 0.95rem;
+  border-top: 1px dashed #000;
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+/* ===== Queue billing cells ============================================= */
+.services-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  max-width: 320px;
+}
+.service-chip {
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.total-cell {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.row-action-cell {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.queue-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.queue-date {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.optional-hint {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ===== Edit billing summary ============================================ */
+.edit-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.edit-summary .tok-badge {
+  font-size: 1.5rem;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+}
+.edit-summary-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.edit-summary-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Note shown on a ticket that has no billable services yet. */
+.no-services-note {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+/* ===== Revenue report ================================================== */
+.revenue-controls {
+  margin-bottom: 1.25rem;
+}
+.revenue-controls .field {
+  max-width: 220px;
+}
+.revenue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.revenue-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.revenue-name {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.revenue-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.revenue-amount {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-top: 0.25rem;
+}
+.grand-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 1.25rem;
+}
+.grand-total strong {
+  font-size: 1.6rem;
+}
+
+/* ===== Queue board ===================================================== */
+.queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.queue-doctor {
+  margin-bottom: 1.5rem;
+}
+.queue-doctor-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.queue-doctor-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.queue-specialty {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.queue-count {
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.queue-table th,
+.queue-table td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.queue-table th {
+  background: #f9fafb;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.queue-table tr:last-child td {
+  border-bottom: none;
+}
+.tok-col {
+  width: 70px;
+}
+.tok-badge {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 1rem;
+}
+/* Left color accent per status */
+.queue-table tr.status-waiting td.tok-col {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.queue-table tr.status-in-progress td.tok-col {
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+.queue-table tr.status-done td.tok-col {
+  box-shadow: inset 3px 0 0 #16a34a;
+}
+.queue-table tr.status-done td {
+  color: var(--muted);
+}
+
+/* Segmented status control */
+.status-control {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.status-btn {
+  border: none;
+  background: #fff;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+}
+.status-btn:last-child {
+  border-right: none;
+}
+.status-btn:hover {
+  background: #f3f4f6;
+}
+.status-btn-active {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+}
+.status-btn-active:hover {
+  background: var(--brand-dark);
+}
